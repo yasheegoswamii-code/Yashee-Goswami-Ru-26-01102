@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Yashee Goswami">
+  <title>Yashee Goswami | registration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <small>02 / Student desk</small>
+    <h1>Student registration</h1>
+    <form>
+      <label>Full name <input name="student" required></label>
+      <label>Email <input name="email" type="email" required></label>
+      <label>Phone number <input type="tel" name="phone" required></label>
+      <label>Date of birth <input type="date" name="dob" required></label>
+      <fieldset>
+        <legend>Gender</legend>
+        <label><input type="radio" name="gender" value="male" required> Male</label>
+        <label><input type="radio" name="gender" value="female"> Female</label>
+        <label><input type="radio" name="gender" value="other"> Other</label>
+      </fieldset>
+      <label>Course
+        <select name="course" required>
+          <option value="">Choose a course</option>
+          <option>BCA</option>
+          <option>BBA</option>
+          <option>B.Com</option>
+        </select>
+      </label>
+      <button>Register</button>
+    </form>
+    <h2>Class list</h2>
+    <p>Sample records. New entries last until you reload.</p>
+    <table>
+      <thead><tr><th>Name</th><th>Roll no.</th><th>Course</th></tr></thead>
+      <tbody>
+        <tr><td>Aditi Singh</td><td>101</td><td>BCA</td></tr>
+        <tr><td>Dev Kumar</td><td>102</td><td>BBA</td></tr>
+        <tr><td>Meera Roy</td><td>103</td><td>B.Com</td></tr>
+      </tbody>
+    </table>
+  </main>
+  <script>
+    const form = document.querySelector("form");
+    const students = document.querySelector("tbody");
+  
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const roll = 101 + students.rows.length;
+      const row = students.insertRow();
+      row.insertCell().textContent = form.elements.student.value;
+      row.insertCell().textContent = roll;
+      row.insertCell().textContent = form.elements.course.value;
+      form.reset();
+    });
+  </script>
+</body>
+</html>
